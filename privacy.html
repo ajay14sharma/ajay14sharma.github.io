@@ -100,16 +100,16 @@
 <body>
   <div class="container">
     <h1>Privacy Policy — Delta Edge</h1>
-    <div class="subtitle">Formerly known as <em>Delta Exchange Fee Calculator</em> <span class="badge">v3.0.0</span></div>
-    <div class="updated">Last updated: November 18, 2026</div>
+    <div class="subtitle">Formerly known as <em>Delta Exchange Fee Calculator</em> <span class="badge">v3.2.0</span></div>
+    <div class="updated">Last updated: December 8, 2026</div>
 
     <div class="highlight">
-      <strong>Executive Summary:</strong> <strong>Delta Edge</strong> is a privacy-first browser extension designed for traders on Delta Exchange. All core financial computations—including real-time maker/taker fees, 18% Indian GST separation, Black-Scholes Greeks, and SL/TP payoff simulations—run <strong>100% locally on your machine</strong>. We <strong>never collect, transmit, or store personal information, trading balances, order amounts, passwords, API keys, or private wallet keys</strong>. To help us understand which features are most useful, the extension collects strictly pseudonymous, aggregated feature adoption events (via Google Analytics 4), which users can opt out of with a single click at any time in the extension settings.
+      <strong>Executive Summary:</strong> <strong>Delta Edge</strong> is a privacy-first browser extension designed for traders on Delta Exchange. All core financial computations—including real-time maker/taker fees, 18% Indian GST separation, Black-Scholes Greeks, SL/TP payoff simulations, and Futures Buy/Sell Volume Flow aggregation—run <strong>100% locally on your machine</strong>. We <strong>never collect, transmit, or store personal information, trading balances, order amounts, passwords, API keys, or private wallet keys</strong>. To help us understand which features are most useful, the extension collects strictly pseudonymous, aggregated feature adoption events (via Google Analytics 4), which users can opt out of with a single click at any time in the extension settings.
     </div>
 
     <h2>1. Single Purpose & Product Identity</h2>
     <p>
-      The single purpose of the <strong>Delta Edge</strong> extension (Chrome Web Store ID: <code>kjmpmihngnckancnmiikpjhfdbginpgi</code>) is to enhance trading transparency on Delta Exchange (<code>https://india.delta.exchange</code> and <code>https://www.delta.exchange</code>). It provides real-time maker/taker fee breakdowns, 18% Indian GST isolation, multi-expiry risk filtering, and institutional options payoff charts directly within the trader's interface.
+      The single purpose of the <strong>Delta Edge</strong> extension (Chrome Web Store ID: <code>kjmpmihngnckancnmiikpjhfdbginpgi</code>) is to enhance trading transparency and risk analytics on Delta Exchange (<code>https://india.delta.exchange</code> and <code>https://www.delta.exchange</code>). It provides real-time maker/taker fee breakdowns, 18% Indian GST isolation, multi-expiry risk filtering, institutional options payoff charts with SL/TP simulation, and live Futures Buy/Sell Volume Flow charts directly within the trader's interface.
     </p>
 
     <h2>2. Data Collection & Non-Collection Scope</h2>
@@ -134,19 +134,20 @@
       </thead>
       <tbody>
         <tr>
-          <td><code>https://*.delta.exchange/*</code></td>
-          <td>Host Permission</td>
+          <td><code>https://*.delta.exchange/*</code><br><code>https://delta.exchange/*</code></td>
+          <td>Host Permission (Content Scripts)</td>
           <td>
             Strictly limited to official Delta Exchange domains. Used exclusively to:
-            <br>1. Inject fee columns, Greeks badges, and filter chip controls into the open Positions / Risk View table.
-            <br>2. Query Delta's authenticated REST endpoint (<code>/v2/fills</code>) directly from your active session to look up execution fees for your open contracts.
+            <br>1. Inject fee columns, Greeks badges, Risk Filter chips, Smart Payoff Studio, and Futures Buy/Sell Volume Flow controls into the Delta Exchange trading interface.
+            <br>2. Query Delta Exchange's authenticated REST endpoints (<code>/v2/fills</code>, <code>/v2/positions</code>, <code>/v2/orders</code>) directly from your active session to look up execution fees and open legs for your positions.
+            <br>3. Fetch public, unauthenticated market data (<code>credentials: 'omit'</code>) from Delta Exchange's official REST/CDN and WebSocket feeds (<code>/v2/products/*</code>, <code>/v2/trades/*</code>, <code>/v2/history/candles</code> on <code>*.delta.exchange</code> / <code>*.deltaex.org</code>, and <code>all_trades</code> via <code>wss://socket.india.delta.exchange</code> or <code>wss://socket.delta.exchange</code>) to render Futures Buy/Sell Volume Flow charts.
           </td>
         </tr>
         <tr>
           <td><code>storage</code></td>
           <td>Chrome API</td>
           <td>
-            Used locally to persist your interface display preferences across browser reloads (e.g. Master Power switch, Net vs. Gross GST toggle, selected language: English/Hindi, and telemetry opt-out choice).
+            Used locally via <code>chrome.storage.local</code> and <code>chrome.storage.session</code> to persist your interface preferences across reloads (e.g., Master Power switch, Fee Columns, Multi-Expiry Risk Filter, Buy/Sell Volume Flow toggle, Net vs. Gross 18% GST toggle, selected language [English/Hindi], telemetry opt-out choice, pseudonymous telemetry <code>client_id</code>, and ephemeral 30-minute session state).
           </td>
         </tr>
       </tbody>
@@ -154,12 +155,12 @@
 
     <h2>4. Client-Side Processing Guarantee</h2>
     <p>
-      All trading and pricing logic in Delta Edge executes <strong>100% client-side</strong> inside your browser:
+      All trading, pricing, and market volume logic in Delta Edge executes <strong>100% client-side</strong> inside your browser:
     </p>
     <ul>
-      <li>All fee calculations, Black-Scholes Greeks formulas, and SL/TP payoff simulations run locally in the browser's JavaScript engine.</li>
-      <li>Network requests to Delta Exchange's API (<code>/v2/fills</code>) originate directly from your browser to Delta Exchange's official servers—no intermediate proxy or developer server is ever used.</li>
-      <li>The extension does not maintain any custom backend servers, user databases, or credential storage.</li>
+      <li>All fee calculations, 18% GST splits, Black-Scholes Greeks formulas, SL/TP payoff simulations, and Futures Buy/Sell taker volume aggregations run locally in the browser's JavaScript engine.</li>
+      <li>Network requests to Delta Exchange's REST APIs and public market WebSockets originate directly from your browser to Delta Exchange's official servers—no intermediate proxy or developer server is ever used.</li>
+      <li>The extension does not maintain any custom backend servers, user databases, or credential storage, and bundles zero external or remote executable scripts.</li>
     </ul>
 
     <h2>5. Anonymized Feature Usage Telemetry (Google Analytics 4)</h2>
@@ -167,21 +168,22 @@
       To understand how traders use Delta Edge and identify areas for improvement, the extension collects strictly pseudonymous, aggregated feature adoption signals via the <strong>Google Analytics 4 (GA4) Measurement Protocol</strong>:
     </p>
     <ul>
-      <li><strong>What is Collected:</strong> Generic, non-personal user interaction events (such as opening the Smart Payoff Studio, applying an SL/TP preset, clicking the scenario matrix, toggling GST mode, or extension version updates).</li>
+      <li><strong>What is Collected:</strong> Generic, non-personal feature interaction events (such as <code>extension_installed</code>, <code>extension_updated</code>, <code>extension_injected</code>, opening the Smart Payoff Studio, switching studio tabs, applying SL/TP presets or orders, clicking the scenario matrix, toggling Risk Filter or Option Chain pills, using Selected-Only Close All counts, fee resolution health counts, and toggling popup settings such as GST or Buy/Sell Volume Flow), along with coarse non-identifying environment properties (<code>ui_locale</code>, <code>timezone</code>, <code>platform_os</code>, <code>install_env</code>, <code>extension_version</code>) and ephemeral session engagement timing (<code>session_id</code>, <code>engagement_time_msec</code>, <code>session_engaged</code>).</li>
       <li><strong>Pseudonymous Identifier:</strong> A randomly generated UUID <code>client_id</code> is generated locally in your browser (<code>chrome.storage.local</code>) to group feature usage anonymously. This identifier is never linked to your identity, IP address, Google account, or Delta Exchange account.</li>
-      <li><strong>Zero Financial or Credential Data:</strong> Telemetry payloads strictly exclude trade sizes, dollar amounts, strike prices, account balances, or any identifying exchange data.</li>
-      <li><strong>Data Processor:</strong> Telemetry is processed by Google Analytics (Google LLC) under standard data processing terms solely for aggregate metrics (Measurement ID: <code>G-CEEBTX1158</code>).</li>
+      <li><strong>Zero Financial or Credential Data:</strong> Telemetry payloads pass through a strict sanitizer that blocks and excludes trade sizes, dollar amounts, strike prices, contract symbols, account balances, API tokens, or any identifying exchange data.</li>
+      <li><strong>Data Processor:</strong> Telemetry is processed by Google Analytics (Google LLC) under standard data processing terms solely for aggregate metrics (Measurement ID: <code>G-CEEBTX1158</code>, configured with <code>non_personalized_ads: true</code>).</li>
       <li><strong>Full User Opt-Out:</strong> You can disable feature telemetry at any time. Simply toggle off <strong>"Anonymous Telemetry"</strong> in the extension popup settings or during initial setup on <code>welcome.html</code>. When opted out, all telemetry dispatch is immediately halted.</li>
     </ul>
 
     <h2>6. Data Retention, Storage & Cache Eviction</h2>
     <p>
-      To prevent redundant API queries and avoid hitting rate limits, recently fetched execution fills are cached locally in your machine's browser memory (<code>localStorage</code> and <code>chrome.storage.local</code>):
+      To prevent redundant API queries, preserve your chart preferences, and avoid hitting rate limits, Delta Edge stores lightweight cache and UI state locally in your browser (<code>localStorage</code>, <code>sessionStorage</code>, <code>chrome.storage.local</code>, and <code>chrome.storage.session</code>):
     </p>
     <ul>
-      <li><strong>Retention Period:</strong> Fill cache entries are retained only while a trading position remains active. When a position is closed or expired, cached fills for that instrument are automatically deleted.</li>
-      <li><strong>Manual Eviction:</strong> Users can instantly clear all cached fills at any time by clicking the <code>[✕]</code> flush action inside the extension's popup dashboard.</li>
-      <li><strong>Uninstall Deletion:</strong> Removing the extension immediately purges all stored preferences and cache from your device.</li>
+      <li><strong>Position &amp; Fee Cache Retention:</strong> Execution fill and position cache entries (<code>delta_locked_open_fees_master</code>, <code>delta_ext_session_fills</code>, <code>delta_ext_session_positions</code>, <code>delta_ext_session_orders</code>) are retained only while trading positions remain active or for the duration of the browser tab session. When a position is closed or expired, cached entries for that contract are automatically evicted.</li>
+      <li><strong>Futures Volume Flow Market Cache &amp; Preferences:</strong> Public market candle volume buckets (<code>delta_ext_volflow_v2_*</code>) are stored locally in <code>localStorage</code> and capped at the latest 400 buckets per chart timeframe with automatic TTL pruning (3 days for &lt;5m, 14 days for 5m–30m, and 30 days for &ge;1h). Chart view preferences (mode, unit, collapsed state) and product contract multipliers (<code>delta_ext_product_meta_*</code>) remain purely local in your browser.</li>
+      <li><strong>Manual Eviction:</strong> Users can instantly clear cached execution fills at any time by clicking the <code>[✕]</code> flush action inside the extension's popup dashboard, or clear browser site storage for Delta Exchange.</li>
+      <li><strong>Uninstall Deletion:</strong> Removing the extension immediately purges all stored extension preferences (<code>chrome.storage</code>) from your device.</li>
     </ul>
 
     <h2>7. Data Sharing, Transfers & Third-Party Disclosure</h2>
