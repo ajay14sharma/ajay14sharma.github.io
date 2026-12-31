@@ -1,0 +1,42 @@
+{
+  "studio": "KiaraLabs",
+  "updated": "2026-12-31",
+  "apps": [
+    {
+      "id": "lumipour",
+      "package": "com.ajay14sharma.lumipour",
+      "title": "LumiPour",
+      "tagline": "Relaxing Midnight Glass Liquid Sort",
+      "mood": "relax",
+      "play_url": "https://play.google.com/store/apps/details?id=com.ajay14sharma.lumipour",
+      "status": "closed_testing"
+    },
+    {
+      "id": "pulserush",
+      "package": "com.kiaralabs.pulserush",
+      "title": "PulseRush",
+      "tagline": "High-Speed Orbital Slingshot & Near-Miss Thrills",
+      "mood": "thrill",
+      "play_url": "https://play.google.com/store/apps/details?id=com.kiaralabs.pulserush",
+      "status": "closed_testing"
+    },
+    {
+      "id": "orbmerge",
+      "package": "com.kiaralabs.orbmerge",
+      "title": "OrbMerge",
+      "tagline": "Satisfying Alchemist Physics Drop & Merge",
+      "mood": "flow",
+      "play_url": "https://play.google.com/store/apps/details?id=com.kiaralabs.orbmerge",
+      "status": "closed_testing"
+    },
+    {
+      "id": "circuitloop",
+      "package": "com.kiaralabs.circuitloop",
+      "title": "CircuitLoop",
+      "tagline": "Daily Minimalist Brass Circuit Puzzles",
+      "mood": "logic",
+      "play_url": "https://play.google.com/store/apps/details?id=com.kiaralabs.circuitloop",
+      "status": "closed_testing"
+    }
+  ]
+}
